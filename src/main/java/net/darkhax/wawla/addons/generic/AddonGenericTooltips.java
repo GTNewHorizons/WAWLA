@@ -3,7 +3,7 @@ package net.darkhax.wawla.addons.generic;
 import net.darkhax.wawla.util.Utilities;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockAir;
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
@@ -19,9 +19,7 @@ public class AddonGenericTooltips {
     public void onTooltip(ItemTooltipEvent event) {
 
         if (event.entityPlayer != null && event.entityPlayer.worldObj != null) {
-
-            boolean isShifting = Minecraft.getMinecraft().gameSettings
-                    .isKeyDown(Minecraft.getMinecraft().gameSettings.keyBindSneak);
+            boolean isShifting = GuiScreen.isShiftKeyDown();
 
             if (event.entityPlayer.worldObj.isRemote) {
 
